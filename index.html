@@ -113,7 +113,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <style>
 #toyWish{background:#fffaf0;border-radius:14px;padding:8px 12px;font:900 19px/1.35 Nunito,sans-serif;color:#1d3f8f;display:flex;gap:10px;align-items:center}
 #toyWish canvas{width:34px;height:34px;flex:none}
-#toyTop{display:flex;gap:10px;align-items:stretch;margin-top:8px}
+#toyTop{display:flex;gap:10px;align-items:stretch;margin:8px -16px 0;padding:8px 16px;position:sticky;top:-16px;z-index:2;background:var(--card);box-shadow:0 6px 8px -6px rgba(0,0,0,.2)}
 #toyPrev{background:#fff1d6;border-radius:16px;display:grid;place-items:center;padding:8px;flex:none}
 #toyPrev canvas{width:96px;height:96px}
 #toyTop .big{margin-top:0;flex:1;min-height:0}
@@ -306,7 +306,7 @@ function cv(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=
 const charSrc=s=>cv(12,22,x=>drawChar(x,0,0,1,s));
 const headIcon=s=>cv(12,12,x=>x.drawImage(charSrc(s),0,0,12,12,0,0,12,12));
 const faceIcon=s=>cv(10,10,x=>x.drawImage(charSrc({...s,hat:'nic'}),1,2,10,10,0,0,10,10));
-const giftIcon=col=>cv(12,16,x=>drawGift(x,0,0,1,col));
+const giftIcon=(col,rib)=>cv(12,16,x=>drawGift(x,0,0,1,col,rib));
 const toyIcon=(k,col)=>cv(12,12,x=>drawToy(x,0,0,1,k,col));
 const itemIcon=k=>cv(12,12,x=>drawItem(x,k));
 const shirtIcon=col=>cv(12,12,x=>{const H=rr(x,0,0,1);H(2,2,8,9,col);H(0,2,2,5,col);H(10,2,2,5,col);x.clearRect(4,2,4,1);H(2,9,8,1,'#222')});
