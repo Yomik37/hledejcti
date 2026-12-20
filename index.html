@@ -113,29 +113,33 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <style>
 #toyWish{background:#fffaf0;border-radius:14px;padding:8px 12px;font:900 19px/1.35 Nunito,sans-serif;color:#1d3f8f;display:flex;gap:10px;align-items:center}
 #toyWish canvas{width:34px;height:34px;flex:none}
-#toyPrev{background:#fff1d6;border-radius:16px;display:grid;place-items:center;padding:8px;margin-top:8px}
+#toyTop{display:flex;gap:10px;align-items:stretch;margin-top:8px}
+#toyPrev{background:#fff1d6;border-radius:16px;display:grid;place-items:center;padding:8px;flex:none}
 #toyPrev canvas{width:96px;height:96px}
+#toyTop .big{margin-top:0;flex:1;min-height:0}
+#toyGo:disabled{opacity:.45}
+.lbl{display:flex;align-items:center;gap:6px;margin-top:12px}.lbl canvas{width:30px;height:30px}
 #tToys .pick{width:50px;height:50px}#tToys .pick canvas{width:36px;height:36px}
 </style>
 <div id="toy" class="ov hide"><div class="card">
  <button class="x" id="xToy" aria-label="Zavřít">✕</button>
  <h1>VÝROBA HRAČKY</h1>
  <div id="toyWish"></div>
- <div id="toyPrev"><canvas id="cvToy" width="14" height="14"></canvas></div>
- <div class="row" id="tColor"></div>
- <div class="row" id="tToys"></div>
- <button class="big red" id="toyGo"></button>
+ <div id="toyTop"><div id="toyPrev"><canvas id="cvToy" width="18" height="18"></canvas></div><button class="big red" id="toyGo"></button></div>
+ <div id="st0"><div class="row" id="tColor"></div><div class="row" id="tToys"></div></div>
+ <div id="st1"><div class="lbl" id="lPaper"></div><div class="row" id="tPaper"></div><div class="lbl" id="lRib"></div><div class="row" id="tRib"></div></div>
+ <div id="st2"><div class="slots" id="tagSlots"></div><div class="tiles" id="tagTiles"></div></div>
 </div></div>
 
 <style>
-#slots,#tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
-#slots span{width:48px;height:58px;border-radius:10px;border:3px dashed #c9bfae;display:grid;place-items:center;font:900 32px Nunito;color:#d9d0c0}
-#slots span.first{border-color:var(--gold);color:#f0b400;background:#fff8dc}
-#slots span.ok{border-style:solid;border-color:var(--green);color:var(--green);background:#e8f5ec}
-#slots span.ok.first{color:#b3122e;border-color:#b3122e;background:#fde7ea}
-#tiles button{width:58px;height:62px;border-radius:12px;background:#fff;box-shadow:0 4px 0 #c9bfae;border:3px solid var(--line);font:900 32px Nunito}
-#tiles button.used{visibility:hidden}
-#tiles button.no{animation:no .3s}
+.slots,.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.slots span{width:48px;height:58px;border-radius:10px;border:3px dashed #c9bfae;display:grid;place-items:center;font:900 32px Nunito;color:#d9d0c0}
+.slots span.first{border-color:var(--gold);color:#f0b400;background:#fff8dc}
+.slots span.ok{border-style:solid;border-color:var(--green);color:var(--green);background:#e8f5ec}
+.slots span.ok.first{color:#b3122e;border-color:#b3122e;background:#fde7ea}
+.tiles button{width:58px;height:62px;border-radius:12px;background:#fff;box-shadow:0 4px 0 #c9bfae;border:3px solid var(--line);font:900 32px Nunito}
+.tiles button.used{visibility:hidden}
+.tiles button.no{animation:no .3s}
 @keyframes no{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 #deerPic{display:grid;place-items:center}#deerPic canvas{width:90px;height:90px}
 </style>
@@ -143,20 +147,21 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
  <button class="x" id="xDeer" aria-label="Zavřít">✕</button>
  <h1>POSKLÁDEJ JMÉNO SOBA</h1>
  <div id="deerPic"></div>
- <div id="slots"></div>
- <div id="tiles"></div>
+ <div class="slots" id="slots"></div>
+ <div class="tiles" id="tiles"></div>
 </div></div>
 
 <style>
-#endList{display:flex;flex-direction:column;gap:6px;margin-top:6px}
-#endList div{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:12px;padding:6px 10px;font-size:18px}
-#endList canvas{width:36px;height:36px;flex:none}
-#endList .nm{flex:1;overflow-wrap:anywhere}
-#endSum{font-size:22px;text-align:center;margin-top:10px;color:var(--green)}
+#polar{background:#fff;padding:12px 12px 10px;box-shadow:0 6px 18px rgba(0,0,0,.25);transform:rotate(-2deg);margin:8px auto 4px;width:min(300px,100%)}
+#polar canvas{width:100%;aspect-ratio:1;display:block}
+#phName{font:900 26px Nunito;text-align:center;color:#1d3f8f;margin-top:6px}
+#phWish{display:flex;justify-content:center;align-items:center;gap:8px;font-size:18px;color:#6b6152}#phWish canvas{width:34px;height:34px}
+#phNum{text-align:center;font-size:14px;color:#9a8f7e;margin-top:6px}
+#endSum{font-size:24px;text-align:center;margin:14px 0 4px;color:var(--green)}
 </style>
 <div id="end" class="ov hide"><div class="card">
- <h1>SANTA ROZVEZL DÁRKY!</h1>
- <div id="endList"></div>
+ <h1>FOTKY OD DĚTÍ</h1>
+ <div id="phBox"><div id="polar"><canvas id="cvPhoto" width="64" height="64"></canvas><div id="phName"></div></div><div id="phWish"></div><div id="phNum"></div></div>
  <div id="endSum"></div>
  <button class="big red" id="endGo">NOVÉ KOLO ▶</button>
 </div></div>
@@ -166,7 +171,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 {
 const $=id=>document.getElementById(id);
 const GOLD='#ffcc33',PINE='#2e7d32',WOOD='#6d4c41';
-const N_LETTERS=6,N_DEER=3;
+const N_LETTERS=6,N_DEER=4;
 const L={
  hairStyle:['kratke','dlouhe','culiky','ofina','drdol'],
  hair:['#5a3a1e','#e8c15a','#1d1d1d','#c4561e','#f06292','#42a5f5'],
@@ -238,6 +243,7 @@ function drawChar(c,ox,oy,u,s){
  if(mo=='ooo'){H(5,8,2,2,m)}
  if(mo=='jazyk'){H(4,8,4,1,m);H(5,9,2,1,'#ec407a')}
  if(mo=='zuby'){H(4,8,4,1,'#fff');H(4,9,4,1,m);H(3,8,1,1,m);H(8,8,1,1,m)}
+ if(mo=='smutny'){H(5,8,2,1,m);H(4,9,1,1,m);H(7,9,1,1,m)}
  if(mo=='kocici'){H(4,8,1,1,m);H(5,9,1,1,m);H(6,8,1,1,m);H(7,9,1,1,m);H(8,8,1,1,m)}
  /* čepice */
  const hc=s.hatColor||'#2e7d32',hl=mix(hc,.5);
@@ -285,7 +291,7 @@ function drawToy(c,ox,oy,u,k,col){
  tucnak(){H(3,1,6,10,'#222');H(4,4,4,6,'#fff');H(4,2,1,1,'#fff');H(7,2,1,1,'#fff');H(5,3,2,1,'#ff9800');H(3,11,2,1,'#ff9800');H(7,11,2,1,'#ff9800');H(3,5,6,1,col);H(7,6,1,3,col)}
  })[k]();
 }
-function drawGift(c,ox,oy,u,col){const H=rr(c,ox,oy,u);H(1,6,10,9,col);H(0,4,12,3,mix(col,.15));H(5,4,2,11,GOLD);H(0,5,12,1,GOLD);H(3,2,2,2,GOLD);H(7,2,2,2,GOLD)}
+function drawGift(c,ox,oy,u,col,rib){rib=rib||GOLD;const H=rr(c,ox,oy,u);H(1,6,10,9,col);H(0,4,12,3,mix(col,.15));H(5,4,2,11,rib);H(0,5,12,1,rib);H(3,2,2,2,rib);H(7,2,2,2,rib)}
 function drawItem(c,k){
  const H=rr(c,1,1,1);const blk=(a,b)=>{H(0,0,10,10,a);for(let i=0;i<10;i+=3)H(0,i,10,1,b);H(3,1,1,2,b);H(7,4,1,2,b);H(2,7,1,2,b)};
  if(k=='drevo')blk('#b5835a','#8a5f3c');if(k=='cihla')blk('#a1453a','#d7c4b0');
@@ -382,7 +388,7 @@ const box2=new THREE.Group();box2.position.set(-2.2,0,4.3);scene.add(box2);cyl(T
 cols.push([-2.45,4.1,-1.95,4.5]);
 
 /* předměty ke stavění (kostičkové) */
-function giftMesh(col,s,parent,y){const g=new THREE.Group();box(M({color:col}),s,s*.85,s,0,s*.425,0,g);box(T.zlata,s+.02,s*.85+.02,s*.2,0,s*.425,0,g);box(T.zlata,s*.2,s*.85+.02,s+.02,0,s*.425,0,g);box(T.zlata,s*.3,s*.2,s*.3,0,s*.95,0,g);g.position.y=y||0;if(parent)parent.add(g);return g}
+function giftMesh(col,s,parent,y,rib){const g=new THREE.Group(),rm=rib?M({color:rib}):T.zlata;box(M({color:col}),s,s*.85,s,0,s*.425,0,g);box(rm,s+.02,s*.85+.02,s*.2,0,s*.425,0,g);box(rm,s*.2,s*.85+.02,s+.02,0,s*.425,0,g);box(rm,s*.3,s*.2,s*.3,0,s*.95,0,g);g.position.y=y||0;if(parent)parent.add(g);return g}
 function makeItem(t){
  const g=new THREE.Group();
  if(t=='drevo'||t=='cihla'||t=='snih')box(T[t],1,1,1,0,.5,0,g);
@@ -401,7 +407,10 @@ box(T.cervena,2.4,.5,1.2,0,.55,0,sled);box(T.cervena,.4,.7,1.2,-1,1.05,0,sled);b
 box(T.zlata,2.4,.08,1.22,0,.82,0,sled);[-.5,.5].forEach(z=>{box(T.zlata,2.9,.06,.08,.1,.12,z,sled);box(T.zlata,.06,.4,.08,1.5,.3,z,sled);box(T.zlata,.06,.3,.08,-1,.25,z,sled)});
 cols.push([-3.9,9.8,-1.1,11.2]);
 const sledGifts=new THREE.Group();sled.add(sledGifts);
-const SLOTS=[[.4,9.9],[.4,11.1],[1.9,10.5],[1.9,9.5],[1.9,11.5]];
+const SLOTS=[[0,10.15],[0,10.85],[1.5,10.15],[1.5,10.85]];
+/* postroj: oj mezi soby a otěže od saní ke každému sobovi */
+const pole=box(M({color:0x6d4c41}),3.3,.06,.06,.45,.7,10.5,team);pole.visible=false;
+const reins=SLOTS.map(([x,z])=>{const ax=-1.2,az=10.5,bx=x+.35,bz=z,len=Math.hypot(bx-ax,bz-az);const m=box(M({color:0xc62828}),len,.04,.04,(ax+bx)/2,1.0,(az+bz)/2,team);m.rotation.y=-Math.atan2(bz-az,bx-ax);m.visible=false;return m});
 
 /* les (kostičkový) */
 const trees=[];
@@ -421,7 +430,7 @@ function setupDeer(){
  deer.forEach(r=>{team.remove(r.g)});
  deer=S.deerNames.map((n,i)=>{const g=makeDeer(i==0),[x,z]=S.deerPos[i];g.position.set(x,0,z);g.rotation.y=(i*2.3)%6.28;
   const r={n,g,home:[x,z],tgt:null,cool:0};
-  const fi=S.found.indexOf(n);if(fi>=0){g.position.set(SLOTS[fi][0],0,SLOTS[fi][1]);g.rotation.y=0;g.add(nameTag(n,2.75))}return r});
+  const fi=S.found.indexOf(n);if(fi>=0){g.position.set(SLOTS[fi][0],0,SLOTS[fi][1]);g.rotation.y=0;g.add(nameTag(n,2.6+(fi%2)*.5))}return r});
 }
 
 /* sníh */
@@ -466,10 +475,10 @@ function buildName(){
  if(nameSprite){root.remove(nameSprite);nameSprite.material.map.dispose();nameSprite.material.dispose();nameSprite=null}
  if(!S.name)return;nameSprite=nameTag(S.name.toUpperCase(),2.35);root.add(nameSprite);
 }
-function setCarry(){if(carryMesh){model.remove(carryMesh);carryMesh=null}if(S.carry){carryMesh=giftMesh(S.carry.wrap,.45,model,.85);carryMesh.position.z=.42}}
+function setCarry(){if(carryMesh){model.remove(carryMesh);carryMesh=null}if(S.carry){carryMesh=giftMesh(S.carry.wrap,.45,model,.85,S.carry.ribbon);carryMesh.position.z=.42}}
 function renderSled(){
  while(sledGifts.children.length)sledGifts.remove(sledGifts.children[0]);
- S.gifts.slice(0,24).forEach((g,i)=>{const l=i/6|0,k=i%6;giftMesh(g.wrap,.38,sledGifts,.86+l*.36).position.set(-.6+(k%3)*.5,.86+l*.36,(k<3?-.27:.27))});
+ S.gifts.slice(0,24).forEach((g,i)=>{const l=i/6|0,k=i%6;giftMesh(g.wrap,.38,sledGifts,.86+l*.36,g.ribbon).position.set(-.6+(k%3)*.5,.86+l*.36,(k<3?-.27:.27))});
 }
 
 /* ---------- kolo hry ---------- */
@@ -480,33 +489,43 @@ const RIDDLES=['NĚCO, CO MÁ VLÁSKY A ŠATY A HRAJE SE S TÍM NA MAMINKU.','N�
  'NĚCO JAKO KONÍKA, ALE S ROHEM NA HLAVĚ.','NĚCO, CO LETÍ AŽ DO VESMÍRU.','NĚCO, NA CO SE BRNKÁ A ZPÍVÁ SE K TOMU.','NĚCO, DO ČEHO SE BUBNUJE BUM BUM.','NĚCO, ČÍM SE KRESLÍ OBRÁZKY.',
  'NĚCO, CO MÁ STRÁNKY A DÁ SE TO ČÍST.','NĚCO, Z ČEHO SE STAVÍ VĚŽ.','NĚCO, CO SE NAFOUKNE A LETÍ NAHORU.','NĚCO, CO SE NA PODZIM POUŠTÍ VE VĚTRU.','NĚCO, CO LÉTÁ A MÁ VRTULI NAHOŘE.',
  'NĚCO, CO JEZDÍ PO POLI A MÁ VELKÁ KOLA.','NĚCO, NA ČEM SE JEZDÍ Z KOPCE PO SNĚHU.','NĚCO, NA ČEM SE JEZDÍ PO LEDU.','NĚCO, PŘES CO SE SKÁČE.','NĚCO ČERNOBÍLÉHO, CO ŽIJE NA LEDU A NEUMÍ LÉTAT.'];
+/* balíčky vět: v jednom kole se nic neopakuje, dokud se nevystřídá všechno */
+let D={};const take=(k,arr)=>{if(!D[k]||!D[k].length)D[k]=shuffle(arr.map((_,i)=>i));return arr[D[k].pop()]};
+const OPENS=['MILÝ SANTO,','AHOJ SANTO,','DRAHÝ SANTO,','AHOJ, SANTO!','MILÝ SANTO A SOBI,','ZDRAVÍM TĚ, SANTO,','MILÝ SANTO Z LAPONSKA,','AHOJ SANTO A SKŘÍTCI,','MŮJ MILÝ SANTO,','DOBRÝ DEN, SANTO,'];
+const MIDS=[['CELÝ ROK JSEM BYLA HODNÁ.','CELÝ ROK JSEM BYL HODNÝ.'],'UKLÍZÍM SI HRAČKY.','POMÁHÁM MAMINCE.','POMÁHÁM TATÍNKOVI.','UŽ UMÍM PÍSMENKA.','CHODÍM DO PRVNÍ TŘÍDY.',
+ ['UMÍM SI SAMA ZAVÁZAT TKANIČKY.','UMÍM SI SÁM ZAVÁZAT TKANIČKY.'],'MÁM DOMA KOČKU MICKU.','MÁM DOMA PEJSKA ALÍKA.',['LETOS JSEM SE NAUČILA JEZDIT NA KOLE.','LETOS JSEM SE NAUČIL JEZDIT NA KOLE.'],
+ 'UŽ SE NEBOJÍM TMY.',['SNĚDLA JSEM VŠECHNU ZELENINU. SKORO.','SNĚDL JSEM VŠECHNU ZELENINU. SKORO.'],['NAKRESLILA JSEM TI SOBA.','NAKRESLIL JSEM TI SOBA.'],'U NÁS UŽ NAPADL SNÍH.',['PEKLA JSEM S BABIČKOU CUKROVÍ.','PEKL JSEM S BABIČKOU CUKROVÍ.'],
+ ['POSTAVILA JSEM SNĚHULÁKA.','POSTAVIL JSEM SNĚHULÁKA.'],'ZDOBILI JSME STROMEČEK.','MÁM NOVOU ČEPICI S BAMBULÍ.','UMÍM NAPSAT SVOJE JMÉNO.','UMÍM POČÍTAT DO DESETI.','MÁM MALÉHO BRÁŠKU.','MÁM MALOU SESTŘIČKU.',
+ 'VYPADL MI ZUB.','KRMÍM PTÁČKY NA KRMÍTKU.',['BYLA JSEM NA HORÁCH.','BYL JSEM NA HORÁCH.'],'ČISTÍM SI ZOUBKY.','POMÁHÁM S NÁDOBÍM.','CHODÍM SPÁT BEZ ZLOBENÍ.',['NAUČILA JSEM SE BÁSNIČKU.','NAUČIL JSEM SE BÁSNIČKU.'],
+ ['MÁM RÁDA POHÁDKY.','MÁM RÁD POHÁDKY.'],['PÍŠU TI POPRVÉ SAMA.','PÍŠU TI POPRVÉ SÁM.']];
+const CLOSES=['DĚKUJU!','PAPA!',['MÁM TĚ RÁDA.','MÁM TĚ RÁD.'],'TĚŠÍM SE NA TEBE!','VESELÉ VÁNOCE!','DĚKUJU MOC!','AHOJ!','POZDRAV SOBY!','PUSU POSÍLÁ','S LÁSKOU','HODNĚ SNĚHU!','UŽ SE NEMŮŽU DOČKAT!'];
+const PSS=['P.S. MŮJ PEJSEK TĚ POZDRAVUJE.','P.S. NECHÁM TI NA STOLE CUKROVÍ.','P.S. SOBŮM DÁM MRKEV.','P.S. POZDRAVUJ RUDOLFA.','P.S. SNĚHULÁK NA ZAHRADĚ TĚ ZDRAVÍ.','P.S. KOMÍN JE VYČIŠTĚNÝ.','P.S. MÁME DOMA I MLÉKO.','P.S. NEZAPOMEŇ NA MĚ!','P.S. DÁVEJ POZOR NA SOBY.','P.S. KOČKA TI NECHALA MYŠ.'];
+/* šablony přání: X = barva a hračka ve 4. pádě, $ = tvar podle dítěte */
+const WISHES=[['PŘÁLA BYCH SI X.','PŘÁL BYCH SI X.'],['MOC BYCH CHTĚLA X.','MOC BYCH CHTĚL X.'],'PROSÍM, PŘINES MI X.','NEJVÍC SE TĚŠÍM NA X.',['POD STROMEČEK BYCH CHTĚLA X.','POD STROMEČEK BYCH CHTĚL X.'],'MŮŽU DOSTAT X?','PŘINESEŠ MI X?',
+ ['LETOS BYCH SI MOC PŘÁLA X.','LETOS BYCH SI MOC PŘÁL X.'],['PRO SESTŘIČKU BYCH CHTĚLA X.|JÁ UŽ MÁM VŠECHNO.','PRO SESTŘIČKU BYCH CHTĚL X.|JÁ UŽ MÁM VŠECHNO.'],['PRO BRÁŠKU BYCH CHTĚLA X.|JÁ UŽ MÁM VŠECHNO.','PRO BRÁŠKU BYCH CHTĚL X.|JÁ UŽ MÁM VŠECHNO.'],
+ ['PRO MÉHO PEJSKA BYCH CHTĚLA X.|ON SI TO ZASLOUŽÍ. HAF!','PRO MÉHO PEJSKA BYCH CHTĚL X.|ON SI TO ZASLOUŽÍ. HAF!'],['PRO BABIČKU BYCH CHTĚLA X.|ALE JÁ SI S TÍM TAKY BUDU HRÁT.','PRO BABIČKU BYCH CHTĚL X.|ALE JÁ SI S TÍM TAKY BUDU HRÁT.']];
 function makeLetter(name,g,toy,color){
- const F=(f,m)=>g=='f'?f:m,X=COLORS[color][0]+END[TOYS[toy][2]]+' '+TOYS[toy][1],CH=F('CHTĚLA','CHTĚL'),lines=[];
+ const F=v=>Array.isArray(v)?(g=='f'?v[0]:v[1]):v,X=COLORS[color][0]+END[TOYS[toy][2]]+' '+TOYS[toy][1],lines=[];
  const add=(t,w)=>lines.push([t,w?1:0]);
- add(R(['MILÝ SANTO,','AHOJ SANTO,','DRAHÝ SANTO,','AHOJ, SANTO!','MILÝ SANTO A SOBI,','ZDRAVÍM TĚ, SANTO,']));
- add(R([F('CELÝ ROK JSEM BYLA HODNÁ.','CELÝ ROK JSEM BYL HODNÝ.'),'UKLÍZÍM SI HRAČKY.','POMÁHÁM MAMINCE.','POMÁHÁM TATÍNKOVI.','UŽ UMÍM PÍSMENKA.','CHODÍM DO PRVNÍ TŘÍDY.',
-  F('UMÍM SI SAMA ZAVÁZAT TKANIČKY.','UMÍM SI SÁM ZAVÁZAT TKANIČKY.'),'MÁM DOMA KOČKU MICKU.','MÁM DOMA PEJSKA ALÍKA.',F('LETOS JSEM SE NAUČILA JEZDIT NA KOLE.','LETOS JSEM SE NAUČIL JEZDIT NA KOLE.'),
-  'UŽ SE NEBOJÍM TMY.',F('SNĚDLA JSEM VŠECHNU ZELENINU. SKORO.','SNĚDL JSEM VŠECHNU ZELENINU. SKORO.'),F('NAKRESLILA JSEM TI SOBA.','NAKRESLIL JSEM TI SOBA.'),'U NÁS UŽ NAPADL SNÍH.',F('PEKLA JSEM S BABIČKOU CUKROVÍ.','PEKL JSEM S BABIČKOU CUKROVÍ.')]));
- if(Math.random()<.25){add(F('PŘÁLA','PŘÁL')+' BYCH SI '+RIDDLES[toy],1);add('MĚLO BY TO BÝT '+COLORS[color][0]+'É.',1)}
- else{const w=R([F('PŘÁLA','PŘÁL')+' BYCH SI '+X+'.','MOC BYCH '+CH+' '+X+'.','PROSÍM, PŘINES MI '+X+'.','NEJVÍC SE TĚŠÍM NA '+X+'.','POD STROMEČEK BYCH '+CH+' '+X+'.','MŮŽU DOSTAT '+X+'?','PŘINESEŠ MI '+X+'?',
-   'PRO SESTŘIČKU BYCH '+CH+' '+X+'.','PRO BRÁŠKU BYCH '+CH+' '+X+'.','PRO MÉHO PEJSKA BYCH '+CH+' '+X+'.','PRO BABIČKU BYCH '+CH+' '+X+'.']);add(w,1);
-  if(w.startsWith('PRO MÉHO PEJSKA'))add('ON SI TO ZASLOUŽÍ. HAF!');
-  if(w.startsWith('PRO BABIČKU'))add('ALE JÁ SI S TÍM TAKY BUDU HRÁT.');
-  if(w.startsWith('PRO SESTŘIČKU')||w.startsWith('PRO BRÁŠKU'))add('JÁ UŽ MÁM VŠECHNO.')}
- add(R(['DĚKUJU!','PAPA!',F('MÁM TĚ RÁDA.','MÁM TĚ RÁD.'),'TĚŠÍM SE NA TEBE!','VESELÉ VÁNOCE!','DĚKUJU MOC!']));
- if(Math.random()<.3)add(R(['P.S. MŮJ PEJSEK TĚ POZDRAVUJE.','P.S. NECHÁM TI NA STOLE CUKROVÍ.','P.S. SOBŮM DÁM MRKEV.','P.S. POZDRAVUJ RUDOLFA.','P.S. SNĚHULÁK NA ZAHRADĚ TĚ ZDRAVÍ.']));
- return{name,g,toy,color,lines};
+ add(take('open',OPENS));add(F(take('mid',MIDS)));
+ if(Math.random()<.25){add((g=='f'?'PŘÁLA':'PŘÁL')+' BYCH SI '+RIDDLES[toy],1);add('MĚLO BY TO BÝT '+COLORS[color][0]+'É.',1)}
+ else{const [w,extra]=F(take('wish',WISHES)).replace('X',X).split('|');add(w,1);if(extra)add(extra)}
+ let paper=-1;if(Math.random()<.3){paper=take('paper',COLORS.map((_,i)=>i));add('A ZABAL TO DO '+COLORS[paper][0]+'ÉHO PAPÍRU.',1)}
+ add(F(take('close',CLOSES)));
+ if(Math.random()<.3)add(take('ps',PSS));
+ const look={hairStyle:R(g=='f'?['dlouhe','culiky','drdol','ofina']:['kratke','ofina']),hair:R(L.hair.slice(0,4)),skin:R(L.skin),eyes:R(L.eyes),shirt:R(L.shirt.slice(0,6)),cloth:R(g=='f'?['tricko','svetr','saty','mikina']:['tricko','svetr','mikina','bunda']),pants:R(L.pants)};
+ return{name,g,toy,color,paper,lines,look};
 }
 function newRound(){
- S.round++;
+ S.round++;D={};
  const kids=shuffle(KIDS).slice(0,N_LETTERS),toys=shuffle(TOYS.map((_,i)=>i));
- S.letters=kids.map(([name,g],i)=>makeLetter(name,g,toys[i],Math.random()*COLORS.length|0));
- S.deerNames=S.round==1?['GABINKA','ANIČKA',R(DEERNAMES.slice(2))]:shuffle(DEERNAMES).slice(0,N_DEER);
+ S.letters=kids.map(([name,g],i)=>makeLetter(name,g,toys[i],take('color',COLORS.map((_,j)=>j))));
+ S.deerNames=S.round==1?['GABINKA','ANIČKA',...shuffle(DEERNAMES.slice(2)).slice(0,N_DEER-2)]:shuffle(DEERNAMES).slice(0,N_DEER);
  S.deerPos=S.deerNames.map(()=>{let x,z;for(let k=0;k<500;k++){x=Math.random()*60-30;z=Math.random()*60-30;if(excl(x,z)||x*x+z*z<150)continue;if(trees.some(([a,b])=>(a-x)**2+(b-z)**2<3))continue;break}return[+x.toFixed(2),+z.toFixed(2)]});
- S.li=0;S.gifts=[];S.found=[];S.carry=null;S.wrapped=false;
- team.position.set(0,0,0);setupDeer();setCarry();renderSled();hud();save();
+ S.li=0;S.gifts=[];S.found=[];S.carry=null;S.step=0;flying=0;
+ team.position.set(0,0,0);pos.set(0,0,1.5);face=Math.PI;setupDeer();setCarry();renderSled();hud();save();
 }
-function checkEnd(){if(S.gifts.length>=N_LETTERS&&S.found.length>=N_DEER&&!flying){flying=1;flyT=0}}
+function checkEnd(){if(S.gifts.length>=N_LETTERS&&S.found.length>=N_DEER&&!flying&&!riding){flying=1;flyT=0;yaw=-Math.PI/2;pitch=.3;S.carry=null;setCarry();$('ctx').classList.add('hide');toast('VŠECHNO JE HOTOVO! NASEDNI, LETÍME!',3500)}}
 let flying=0,flyT=0;
 
 /* ---------- stavění ---------- */
@@ -567,7 +586,7 @@ function hud(){
  $('pGift').replaceChildren(giftIcon('#d32f2f'),document.createTextNode(S.gifts.length+' / '+N_LETTERS));
  $('pDeer').replaceChildren(deerIcon(),document.createTextNode(S.found.length+' / '+N_DEER));
  const left=N_LETTERS-S.li;$('bMail').replaceChildren(mailIcon());if(left>0&&!S.carry){const b=document.createElement('b');b.textContent=left;$('bMail').append(b)}
- $('bMail').classList.toggle('ping',left>0&&!S.carry&&!S.wrapped&&S.li<N_LETTERS&&!seen[S.round+'-'+S.li]);
+ $('bMail').classList.toggle('ping',left>0&&!S.carry&&!S.step&&S.li<N_LETTERS&&!seen[S.round+'-'+S.li]);
  $('bBuild').classList.toggle('on',S.build);$('hotbar').classList.toggle('hide',!S.build||mode!='play');
  for(const b of $('hotbar').children)b.classList.toggle('on',b.dataset.v==S.item);
 }
@@ -616,25 +635,52 @@ $('bHint').append(bulbIcon());
 $('bHint').onclick=()=>{$('lHint').style.display='flex'};
 $('lGo').onclick=()=>{hide('letter');if(!S.carry)toast('DOJDI K VÝROBNÍMU STOLU.')};
 
-/* výroba */
-function renderToy(){
- const l=S.letters[S.li],p=S.pick,col=COLORS[p.color][1];
- $('toyWish').replaceChildren(mailIcon(),document.createTextNode(l.lines.filter(x=>x[1]).map(x=>x[0]).join(' ')+' '+l.name));
- const c=$('cvToy').getContext('2d');c.clearRect(0,0,14,14);if(S.wrapped)drawGift(c,1,0,1,S.wrap||'#d32f2f');else drawToy(c,1,1,1,TOYS[p.toy][0],col);
- const ct=$('tColor');ct.innerHTML='';COLORS.forEach(([,h],i)=>ct.append(pick(null,p.color==i,()=>{p.color=i;S.wrapped=false;renderToy();save()},h)));
- const tt=$('tToys');tt.innerHTML='';TOYS.forEach(([k],i)=>tt.append(pick(toyIcon(k,col),p.toy==i,()=>{p.toy=i;S.wrapped=false;renderToy();save()})));
- $('toyGo').replaceChildren(giftIcon(S.wrap||'#d32f2f'),document.createTextNode(S.wrapped?'VZÍT DÁREK':'ZABALIT'));
+/* výroba: 0 hračka, 1 papír a mašle, 2 jmenovka, 3 hotovo */
+const RIBS=['#ffcc33','#ffffff','#d32f2f','#2e7d32','#1e88e5','#f06292'];
+const tagIcon=()=>cv(12,12,x=>{const H=rr(x,0,0,1);H(2,3,9,7,'#fff8e1');H(1,4,1,5,'#fff8e1');H(0,5,1,3,'#fff8e1');H(2,6,1,1,'#8d6e63');H(4,5,5,1,'#1d3f8f');H(4,7,4,1,'#1d3f8f');H(0,2,2,1,'#d32f2f');H(1,1,1,1,'#d32f2f')});
+let tg=null;
+function drawPrev(){
+ const p=S.pick,c=$('cvToy').getContext('2d');c.clearRect(0,0,18,18);
+ if(S.step==0)drawToy(c,3,3,1,TOYS[p.toy][0],COLORS[p.color][1]);
+ else{drawGift(c,3,2,1,COLORS[p.paper][1],p.rib);if(S.step==3){const H=rr(c,0,0,1);H(12,12,6,5,'#fff8e1');H(13,13,4,1,'#1d3f8f');H(13,15,3,1,'#1d3f8f');H(11,11,2,1,p.rib)}}
 }
-const WRAPS=['#d32f2f','#2e7d32','#1e88e5','#f9a825','#8e24aa'];
+function renderToy(){
+ const l=S.letters[S.li],p=S.pick;if(p.paper==null)p.paper=0;if(!p.rib)p.rib=GOLD;
+ $('toyWish').replaceChildren(mailIcon(),document.createTextNode(l.lines.filter(x=>x[1]).map(x=>x[0]).join(' ')+' '+l.name));
+ ['st0','st1','st2'].forEach((id,i)=>$(id).classList.toggle('hide',S.step!=i));
+ drawPrev();
+ const go=$('toyGo');go.disabled=false;
+ if(S.step==0){const col=COLORS[p.color][1];
+  const ct=$('tColor');ct.innerHTML='';COLORS.forEach(([,h],i)=>ct.append(pick(null,p.color==i,()=>{p.color=i;renderToy();save()},h)));
+  const tt=$('tToys');tt.innerHTML='';TOYS.forEach(([k],i)=>tt.append(pick(toyIcon(k,col),p.toy==i,()=>{p.toy=i;renderToy();save()})));
+  go.replaceChildren(giftIcon(COLORS[p.paper][1],p.rib),document.createTextNode('ZABALIT'))}
+ if(S.step==1){
+  $('lPaper').replaceChildren(giftIcon(COLORS[p.paper][1],p.rib));$('lRib').replaceChildren(cv(12,12,x=>{const H=rr(x,0,0,1);H(1,3,4,4,p.rib);H(7,3,4,4,p.rib);H(5,4,2,2,mix(p.rib,.3,1));H(4,7,1,4,p.rib);H(7,7,1,4,p.rib)}));
+  const tp=$('tPaper');tp.innerHTML='';COLORS.forEach(([,h],i)=>tp.append(pick(giftIcon(h,p.rib),p.paper==i,()=>{p.paper=i;renderToy();save()})));
+  const tr=$('tRib');tr.innerHTML='';RIBS.forEach(h=>tr.append(pick(giftIcon(COLORS[p.paper][1],h),p.rib==h,()=>{p.rib=h;renderToy();save()})));
+  go.replaceChildren(tagIcon(),document.createTextNode('JMENOVKA'))}
+ if(S.step==2){go.replaceChildren(tagIcon(),document.createTextNode('NAPIŠ JMÉNO'));go.disabled=true;buildTag(l.name)}
+ if(S.step==3)go.replaceChildren(giftIcon(COLORS[p.paper][1],p.rib),document.createTextNode('VZÍT DÁREK'));
+}
+function buildTag(name){
+ const n=[...name],AB='AEIOUMSTLKNPRVDBJ'.split('').filter(ch=>!n.includes(ch));
+ tg={n,i:0};const sl=$('tagSlots'),ti=$('tagTiles');sl.innerHTML='';ti.innerHTML='';
+ n.forEach((ch,i)=>{const sp=document.createElement('span');sp.textContent=ch;if(i==0)sp.className='first';sl.append(sp)});
+ shuffle([...n,...shuffle(AB).slice(0,2+(Math.random()*2|0))]).forEach(ch=>{const b=document.createElement('button');b.textContent=ch;b.onclick=()=>{
+  if(ch==tg.n[tg.i]){b.classList.add('used');sl.children[tg.i].classList.add('ok');tg.i++;if(tg.i==tg.n.length){S.step=3;setTimeout(renderToy,500);save()}}
+  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}};ti.append(b)});
+}
 function openToy(){
  if(S.carry)return toast('NEJDŘÍV ODNES DÁREK DO SANÍ PŘED DÍLNOU.');
  if(S.li>=N_LETTERS)return toast('VŠECHNY DOPISY JSOU HOTOVÉ!');
+ if(S.step==2)S.step=1;
  show('toy');renderToy();
 }
 $('xToy').onclick=()=>hide('toy');
 $('toyGo').onclick=()=>{
- if(!S.wrapped){S.wrapped=true;S.wrap=R(WRAPS);renderToy()}
- else{S.carry={toy:S.pick.toy,color:S.pick.color,wrap:S.wrap,li:S.li};S.wrapped=false;setCarry();hide('toy');hud();toast('ODNES DÁREK DO SANÍ PŘED DÍLNOU!')}
+ const p=S.pick;
+ if(S.step<2){S.step++;renderToy()}
+ else if(S.step==3){S.carry={toy:p.toy,color:p.color,paper:p.paper,wrap:COLORS[p.paper][1],ribbon:p.rib,li:S.li};S.step=0;setCarry();hide('toy');hud();toast('ODNES DÁREK DO SANÍ PŘED DÍLNOU!')}
  save();
 };
 $('ctx').onclick=openToy;$('ctx').append(toyIcon('medvidek','#a1887f'),document.createTextNode('VYRÁBĚT'));
@@ -652,7 +698,7 @@ function openDeer(r){
 }
 let riding=null;
 function deerDone(){
- const r=dg.r;hide('deerG');S.found.push(r.n);r.tgt=SLOTS[S.found.length-1];r.g.add(nameTag(r.n,2.75));riding=r;hud();save();
+ const r=dg.r;hide('deerG');S.found.push(r.n);r.tgt=SLOTS[S.found.length-1];r.g.add(nameTag(r.n,2.6+((S.found.length-1)%2)*.5));riding=r;hud();save();
  toast('HYJÉ! '+r.n+' TĚ VEZE K SANÍM.');dg=null;
 }
 function dismount(){
@@ -662,17 +708,38 @@ function dismount(){
 }
 $('xDeer').onclick=()=>{if(dg)dg.r.cool=performance.now()+4000;hide('deerG');dg=null};
 
-/* konec kola */
-function showEnd(){
- const el=$('endList');el.innerHTML='';let happy=0;
- S.letters.forEach((l,i)=>{const g=S.gifts.find(x=>x.li==i);const mood=!g?0:g.toy==l.toy&&g.color==l.color?2:g.toy==l.toy?1:0;if(mood==2)happy++;
-  const d=document.createElement('div');const nm=document.createElement('span');nm.className='nm';nm.textContent=l.name;
-  const arrow=document.createElement('span');arrow.textContent='→';
-  d.append(kidFace(mood),nm,toyIcon(TOYS[l.toy][0],COLORS[l.color][1]),arrow,g?toyIcon(TOYS[g.toy][0],COLORS[g.color][1]):cv(12,12,()=>{}));el.append(d)});
- $('endSum').textContent='RADOST MÁ '+happy+' Z '+N_LETTERS+' DĚTÍ.';
+/* konec kola: fotky dětí u stromečku */
+function moodOf(l,g){if(!g||g.toy!=l.toy)return 0;return g.color==l.color&&(l.paper<0||g.paper==l.paper)?2:1}
+function drawPhoto(c,l,g,mood){
+ const H=rr(c,0,0,1);
+ H(0,0,64,50,'#f6e2c4');for(let x=3;x<64;x+=6)H(x,0,1,50,'#efd3ad');H(0,50,64,14,'#c58b5a');for(let y=53;y<64;y+=4)H(0,y,64,1,'#b07a4c');
+ H(11,42,4,8,'#6d4c41');H(10,6,6,6,PINE);H(7,12,12,8,PINE);H(5,20,16,10,PINE);H(3,30,20,12,PINE);
+ H(11,2,4,4,GOLD);H(12,1,2,6,GOLD);
+ [[9,15,'#e53935'],[15,18,'#42a5f5'],[7,25,GOLD],[17,27,'#e53935'],[11,34,'#42a5f5'],[5,38,GOLD],[19,37,'#f06292'],[13,24,'#f06292']].forEach(([x,y,cl])=>H(x,y,2,2,cl));
+ drawGift(c,1,44,.5,'#8e24aa','#fff');drawGift(c,18,45,.45,'#1e88e5',GOLD);
+ drawChar(c,30,27,1,{...l.look,hat:'nic',mouth:mood==2?'velky':mood==1?'usmev':'smutny',eyeType:mood==2?'zavrene':'normal'});
+ drawToy(c,41,34,1,TOYS[g.toy][0],COLORS[g.color][1]);
+ if(mood==2){[[46,8],[54,16],[44,18],[56,6]].forEach(([x,y])=>{H(x,y,1,1,'#e53935');H(x+2,y,1,1,'#e53935');H(x,y+1,3,1,'#e53935');H(x+1,y+2,1,1,'#e53935')})}
+ if(mood==0){H(34,34,1,2,'#42a5f5');H(38,34,1,1,'#42a5f5')}
+}
+let endI=0;
+function showEnd(i){
+ endI=i;const n=S.letters.length,el=$('phBox');
+ if(i<n){
+  const l=S.letters[i],g=S.gifts.find(x=>x.li==i)||{toy:l.toy,color:l.color,paper:-2},mood=moodOf(l,g);
+  el.classList.remove('hide');$('endSum').textContent='';
+  const c=$('cvPhoto').getContext('2d');c.clearRect(0,0,64,64);drawPhoto(c,l,g,mood);
+  $('phName').textContent=l.name;
+  const ar=document.createElement('span');ar.textContent='→';
+  $('phWish').replaceChildren(toyIcon(TOYS[l.toy][0],COLORS[l.color][1]),ar,toyIcon(TOYS[g.toy][0],COLORS[g.color][1]),kidFace(mood));
+  $('phNum').textContent=(i+1)+' / '+n;$('endGo').textContent='DALŠÍ ▶';
+ }else{
+  const happy=S.letters.filter((l,j)=>moodOf(l,S.gifts.find(x=>x.li==j))==2).length;
+  el.classList.add('hide');$('endSum').textContent='RADOST MÁ '+happy+' Z '+n+' DĚTÍ.';$('endGo').textContent='NOVÉ KOLO ▶';
+ }
  show('end');
 }
-$('endGo').onclick=()=>{hide('end');flying=0;newRound();toast('NOVÉ KOLO! PŘIŠLY NOVÉ DOPISY.');setTimeout(openLetter,1500)};
+$('endGo').onclick=()=>{if(endI<S.letters.length)return showEnd(endI+1);hide('end');newRound();toast('NOVÉ KOLO! PŘIŠLY NOVÉ DOPISY.');setTimeout(openLetter,1500)};
 
 function save(){S.pos=[+pos.x.toFixed(2),+pos.z.toFixed(2)];S.yaw=yaw;try{localStorage.setItem('hledej-cti-1',JSON.stringify(S))}catch(e){}}
 setInterval(save,4000);
@@ -694,8 +761,9 @@ function frame(now){
   const target=Math.atan2(mx,mz);let d=target-face;d=Math.atan2(Math.sin(d),Math.cos(d));face+=d*Math.min(1,dt*12);walkT+=dt*9*len;
  }else walkT*=.8;
  if(riding){const g=riding.g;pos.set(g.position.x,0,g.position.z);if(riding.tgt){const dx=riding.tgt[0]-g.position.x,dz=riding.tgt[1]-g.position.z;if(Math.hypot(dx,dz)>.05)face=Math.atan2(dx,dz)}}
- root.position.copy(pos);if(riding)root.position.y=riding.g.position.y+.62;
- if(parts&&riding){parts.legL.rotation.x=parts.legR.rotation.x=-1.4;parts.legL.rotation.z=-.3;parts.legR.rotation.z=.3;parts.armL.rotation.x=parts.armR.rotation.x=-.6}
+ if(flying){pos.set(sled.position.x+team.position.x-.4,0,sled.position.z);face=Math.PI/2}
+ root.position.copy(pos);if(riding)root.position.y=riding.g.position.y+.62;if(flying)root.position.y=team.position.y+.5;
+ if(parts&&(riding||flying)){parts.legL.rotation.x=parts.legR.rotation.x=-1.4;parts.legL.rotation.z=-.3;parts.legR.rotation.z=.3;parts.armL.rotation.x=parts.armR.rotation.x=-.6}
  else if(parts){parts.legL.rotation.z=parts.legR.rotation.z=0;const sw=Math.sin(walkT)*.7*(len>.1?1:0);parts.legL.rotation.x=sw;parts.legR.rotation.x=-sw;
   if(S.carry){parts.armL.rotation.x=parts.armR.rotation.x=-1.25}else{parts.armL.rotation.x=-sw;parts.armR.rotation.x=sw}}
  if(mode=='satnik'){model.rotation.y=satYaw;camera.position.set(pos.x,1.3,pos.z+4.4);camera.lookAt(pos.x,1.05,pos.z)}
@@ -703,7 +771,7 @@ function frame(now){
   model.rotation.y=face;
   camT.set(pos.x,1.4+root.position.y,pos.z);const d=4.6;camD.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
   ray.set(camT,camD);ray.far=d;const hit=ray.intersectObjects([...walls,...Object.values(placed).map(o=>o.g),big],true)[0];
-  const dd=hit&&!riding?Math.max(.7,hit.distance-.25):d;camera.position.copy(camT).addScaledVector(camD,dd);if(camera.position.y<.3)camera.position.y=.3;camera.lookAt(camT);
+  const dd=hit&&!riding&&!flying?Math.max(.7,hit.distance-.25):d;camera.position.copy(camT).addScaledVector(camD,dd);if(camera.position.y<.3)camera.position.y=.3;camera.lookAt(camT);
   const nt=near(table.position,2.3)&&!S.carry&&!modal&&S.li<N_LETTERS;$('ctx').classList.toggle('hide',!nt);
   if(S.carry&&!flying&&near(sled.position,2.8)){
    S.gifts.push(S.carry);S.carry=null;S.li++;setCarry();renderSled();hud();save();
@@ -716,7 +784,9 @@ function frame(now){
  deer.forEach(r=>{if(r.tgt){const g=r.g,dx=r.tgt[0]-g.position.x,dz=r.tgt[1]-g.position.z,dd=Math.hypot(dx,dz);
    if(dd>.05){const s=Math.min(dd,dt*(riding==r?7:6));g.position.x+=dx/dd*s;g.position.z+=dz/dd*s;g.rotation.y=Math.atan2(-dz,dx);g.position.y=Math.abs(Math.sin(now/90))*.15}else{g.position.y=0;g.rotation.y=0;r.tgt=null;if(riding==r)dismount()}}
   else if(!calm&&!S.found.includes(r.n))r.g.position.y=Math.max(0,Math.sin(now/400+r.home[0]))*.05});
- if(flying){flyT+=dt;if(flyT>1.2){const f=flyT-1.2;team.position.set(f*f*3,f*f*1.6,0)}if(flyT>4.2&&modal!='end'){flying=2;showEnd()}}
+ if(flying){flyT+=dt;if(flyT>1.8){const f=flyT-1.8;team.position.set(f*f*2.4,f*f*1.3,0)}if(flyT>6&&modal!='end'){flying=2;showEnd(0)}}
+ /* postroj je vidět u sobů, kteří už doběhli k saním */
+ pole.visible=false;deer.forEach(r=>{const i=S.found.indexOf(r.n);if(i>=0&&i<reins.length){const on=!r.tgt;reins[i].visible=on;if(on)pole.visible=true}});
  fireLight.intensity=1+Math.sin(now/90)*.15;
  if(!calm){const a=snowG.attributes.position.array;for(let i=1;i<a.length;i+=3){a[i]-=dt*1.3;if(a[i]<0)a[i]=12}snowG.attributes.position.needsUpdate=true;snow.position.set(pos.x,0,pos.z)}
  renderer.render(scene,camera);requestAnimationFrame(frame);
@@ -727,11 +797,11 @@ addEventListener('resize',resize);
 function start(data){
  try{const ls=JSON.parse(localStorage.getItem('hledej-cti-1')||'null');if(ls&&ls.v==1)Object.assign(S,ls)}catch(e){}
  if(data&&data.v==1)Object.assign(S,data);
- pos.set(S.pos[0],0,S.pos[1]);yaw=S.yaw||0;S.wrapped=false;
+ pos.set(S.pos[0],0,S.pos[1]);yaw=S.yaw||0;S.step=S.step==3?3:0;
  S.placed.forEach(([t,x,y,z])=>addPlaced(t,x,y,z));
  buildChar();resize();
- if(S.letters.length&&!S.letters[0].lines){S.letters=[]}
- if(!S.letters.length||S.li>=N_LETTERS&&S.found.length>=N_DEER){S.round=Math.max(0,S.round-(S.letters.length?0:0));newRound()}else{setupDeer();setCarry();renderSled()}
+ if(S.letters.length&&!S.letters[0].look){S.letters=[];S.round=0}
+ if(!S.letters.length||S.li>=N_LETTERS&&S.found.length>=N_DEER||(S.deerNames||[]).length!=N_DEER){newRound()}else{setupDeer();setCarry();renderSled()}
  $('loading').remove();
  if(S.started){$('hud').classList.remove('hide');hud()}else openSat();
  window.claude?.hot?.snapshot?.(()=>{S.pos=[pos.x,pos.z];S.yaw=yaw;return S});
