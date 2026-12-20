@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Hledej, čti a posílej</title>
 <meta name="claude:search" content="Vánoční 3D hra pro prvňáčky. Hráč čte dopisy od dětí psané velkými písmeny, v Santově dílně vyrábí přesně takovou hračku, jakou si dítě přálo, nosí dárky do saní a v zasněženém lese hledá soby, jejichž jména skládá z písmenek. Kostičková postavička s kamerou za zády, trochu jako Minecraft.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#b3122e">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--red:#b3122e;--green:#1f5e3a;--gold:#ffcc33;--card:#fffdf8;--ink:#1c2430;--line:#e3d9c8;--soft:#f1e9da}
@@ -732,6 +737,7 @@ function start(data){
  window.claude?.hot?.snapshot?.(()=>{S.pos=[pos.x,pos.z];S.yaw=yaw;return S});
  requestAnimationFrame(frame);
 }
+if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
