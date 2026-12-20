@@ -76,6 +76,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #opts{flex:1;overflow-y:auto;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;padding:6px 2px}
 #opts .pick{width:64px;height:64px}#opts .pick canvas{width:46px;height:46px}
 .brk{flex-basis:100%;height:0}
+#more{flex:none;text-align:center;font-size:13px;margin-top:8px;color:#6b6152}#more a{color:var(--red)}
 #nameIn{font:900 22px Nunito,sans-serif;width:100%;padding:12px 14px;border-radius:14px;border:3px solid var(--line);background:#fff;color:var(--ink);text-transform:uppercase}
 </style>
 <div id="sat" class="hide">
@@ -83,6 +84,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
  <div id="tabs"></div>
  <div id="opts"></div>
  <button class="big grn" id="play" style="flex:none;margin-top:8px">HRÁT ▶</button>
+ <div id="more">DALŠÍ HRY: <a href="https://do-mi-oh-yeah.netlify.app" target="_blank" rel="noopener">DO-MI-OH-YEAH!</a> · <a href="https://do-mi-oh-no.netlify.app" target="_blank" rel="noopener">DO-MI-OH-NO!</a></div>
 </div>
 
 <style>
@@ -163,13 +165,17 @@ const $=id=>document.getElementById(id);
 const GOLD='#ffcc33',PINE='#2e7d32',WOOD='#6d4c41';
 const N_LETTERS=6,N_DEER=3;
 const L={
- hairStyle:['kratke','dlouhe','culiky'],
+ hairStyle:['kratke','dlouhe','culiky','ofina','drdol'],
  hair:['#5a3a1e','#e8c15a','#1d1d1d','#c4561e','#f06292','#42a5f5'],
  skin:['#f6d5b8','#e0ac7e','#a86b45','#6b4128'],
  eyes:['#3a6fd8','#6d4c41','#2e7d32','#8e24aa'],
- mouth:['usmev','velky','ooo'],
- shirt:['#2e8b57','#d32f2f','#1e88e5','#8e24aa','#f9a825','#f48fb1'],
- hat:['nic','elfi','santa']
+ mouth:['usmev','velky','ooo','jazyk','zuby','kocici'],
+ eyeType:['normal','mrk','zavrene','bryle'],
+ cloth:['tricko','svetr','mikina','saty','bunda','elfi'],
+ pants:['#2b3a67','#5d4037','#212121','#c62828','#7b1fa2','#90a4ae'],
+ hatColor:['#2e7d32','#d32f2f','#1e88e5','#f9a825','#f06292','#8e24aa','#ffffff','#212121'],
+ shirt:['#2e8b57','#d32f2f','#1e88e5','#8e24aa','#f9a825','#f48fb1','#ffffff','#212121'],
+ hat:['nic','elfi','santa','kulich','parohy','korunka','masle']
 };
 /* barvy: kmen přídavného jména + barva */
 const COLORS=[['ČERVEN','#d32f2f'],['MODR','#1e88e5'],['ZELEN','#43a047'],['ŽLUT','#fdd835'],['RŮŽOV','#f06292'],['FIALOV','#8e24aa']];
@@ -188,7 +194,7 @@ const ITEMS=['drevo','cihla','snih','stromecek','krb','svetylka','darek','guma']
 const R=a=>a[Math.random()*a.length|0];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
-let S={v:1,started:false,name:'',hairStyle:'dlouhe',hair:'#5a3a1e',skin:'#f6d5b8',eyes:'#3a6fd8',mouth:'usmev',shirt:'#d32f2f',hat:'elfi',
+let S={v:1,started:false,name:'',hairStyle:'dlouhe',hair:'#5a3a1e',skin:'#f6d5b8',eyes:'#3a6fd8',mouth:'usmev',shirt:'#d32f2f',hat:'elfi',eyeType:'normal',cloth:'elfi',pants:'#2b3a67',hatColor:'#2e7d32',
  tab:'vlasy',build:false,item:'drevo',placed:[],pos:[0,1.5],yaw:0,
  round:0,letters:[],li:0,gifts:[],found:[],deerNames:[],deerPos:[],pick:{toy:0,color:0},wrapped:false,carry:null};
 
@@ -196,23 +202,48 @@ let S={v:1,started:false,name:'',hairStyle:'dlouhe',hair:'#5a3a1e',skin:'#f6d5b8
 const rr=(c,ox,oy,u)=>(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(ox+x*u,oy+y*u,w*u,h*u)};
 const mix=(h,a,t)=>{const n=parseInt(h.slice(1),16),f=v=>Math.round(t?v*(1-a):v+(255-v)*a);return`rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
 function drawChar(c,ox,oy,u,s){
- const H=rr(c,ox,oy,u),hr=s.hair;
- H(3,17,3,4,'#2b3a67');H(6,17,3,4,'#2b3a67');H(3,21,3,1,'#3b2414');H(6,21,3,1,'#3b2414');
- H(2,11,8,6,s.shirt);H(0,11,2,5,s.shirt);H(10,11,2,5,s.shirt);H(0,16,2,1,s.skin);H(10,16,2,1,s.skin);
- H(2,15,8,1,'#222');H(5,15,2,1,GOLD);
+ const H=rr(c,ox,oy,u),hr=s.hair,sh=s.shirt,sk=s.skin,pa=s.pants||'#2b3a67',dk=mix(sh,.3,1),lt=mix(sh,.4),k=s.cloth||'tricko';
+ H(3,17,3,4,pa);H(6,17,3,4,pa);H(3,21,3,1,'#3b2414');H(6,21,3,1,'#3b2414');
+ /* oblečení */
+ H(2,11,8,6,sh);const sleeve=k=='tricko'||k=='saty'?2:5;
+ H(0,11,2,sleeve,sh);H(10,11,2,sleeve,sh);H(0,11+sleeve,2,5-sleeve,sk);H(10,11+sleeve,2,5-sleeve,sk);H(0,16,2,1,sk);H(10,16,2,1,sk);
+ if(k=='tricko'){H(4,11,4,1,dk)}
+ if(k=='svetr'){H(2,13,8,1,'#fff');H(0,13,2,1,'#fff');H(10,13,2,1,'#fff');H(3,15,1,1,'#fff');H(6,15,1,1,'#fff');H(8,12,1,1,'#fff');H(2,16,8,1,dk)}
+ if(k=='mikina'){H(2,11,8,1,dk);H(4,12,1,2,'#fff');H(7,12,1,2,'#fff');H(3,14,6,2,dk);H(2,16,8,1,dk)}
+ if(k=='saty'){H(1,15,10,3,sh);H(1,17,10,1,'#fff');H(5,12,2,1,'#fff');H(2,14,8,1,dk)}
+ if(k=='bunda'){H(2,11,8,1,'#f5f5f5');H(0,11,2,1,'#f5f5f5');H(10,11,2,1,'#f5f5f5');H(5,12,2,5,'#cfd8dc');H(5,12,1,5,'#90a4ae');H(3,14,1,1,dk);H(8,14,1,1,dk)}
+ if(k=='elfi'){H(5,12,2,1,GOLD);H(5,14,2,0,GOLD);H(2,15,8,1,'#222');H(5,15,2,1,GOLD);H(2,16,1,1,lt);H(4,16,1,1,lt);H(6,16,1,1,lt);H(8,16,1,1,lt);H(5,13,2,1,GOLD)}
+ /* vlasy za hlavou */
  if(s.hairStyle=='dlouhe'){H(1,4,1,10,hr);H(10,4,1,10,hr)}
  if(s.hairStyle=='culiky'){H(0,4,2,4,hr);H(10,4,2,4,hr);H(0,8,2,1,'#ff5c8a');H(10,8,2,1,'#ff5c8a')}
- H(2,3,8,8,s.skin);H(2,3,8,2,hr);
+ H(2,3,8,8,sk);H(2,3,8,2,hr);
  if(s.hairStyle=='kratke'){H(2,5,1,2,hr);H(9,5,1,2,hr)}
  if(s.hairStyle=='dlouhe'){H(2,5,1,5,hr);H(9,5,1,5,hr)}
  if(s.hairStyle=='culiky'){H(2,5,1,1,hr);H(9,5,1,1,hr)}
- H(3,6,1,1,'#fff');H(4,6,1,1,s.eyes);H(7,6,1,1,s.eyes);H(8,6,1,1,'#fff');
- const m='#7a3b2e';
- if(s.mouth=='usmev'){H(4,8,1,1,m);H(7,8,1,1,m);H(5,9,2,1,m)}
- if(s.mouth=='velky'){H(4,8,4,1,m);H(5,9,2,1,'#e57373');H(3,8,1,1,'#f4a6a6');H(8,8,1,1,'#f4a6a6')}
- if(s.mouth=='ooo'){H(5,8,2,2,m)}
- if(s.hat=='elfi'){H(2,2,8,2,PINE);H(3,1,6,1,PINE);H(6,0,3,1,PINE);H(9,0,1,1,GOLD)}
- if(s.hat=='santa'){H(3,1,6,1,'#d32f2f');H(4,0,4,1,'#d32f2f');H(8,0,1,1,'#fff');H(2,2,8,2,'#fff')}
+ if(s.hairStyle=='ofina'){H(2,5,8,1,hr);H(2,5,1,4,hr);H(9,5,1,4,hr);H(4,5,1,0,hr)}
+ if(s.hairStyle=='drdol'){H(4,1,4,2,hr);H(2,5,1,1,hr);H(9,5,1,1,hr)}
+ /* oči */
+ const ey=s.eyeType||'normal',e=s.eyes,dark='#3b2414';
+ if(ey=='normal'||ey=='bryle'){H(3,6,1,1,'#fff');H(4,6,1,1,e);H(7,6,1,1,e);H(8,6,1,1,'#fff')}
+ if(ey=='mrk'){H(3,6,1,1,'#fff');H(4,6,1,1,e);H(7,6,2,1,dark)}
+ if(ey=='zavrene'){H(3,6,2,1,dark);H(7,6,2,1,dark);H(3,5,1,1,sk);H(4,5,1,1,dark);H(7,5,1,1,dark)}
+ if(ey=='bryle'){H(2,5,3,1,'#333');H(7,5,3,1,'#333');H(2,7,3,1,'#333');H(7,7,3,1,'#333');H(2,6,1,1,'#333');H(5,6,2,1,'#333');H(9,6,1,1,'#333')}
+ /* pusa */
+ const m='#7a3b2e',mo=s.mouth;
+ if(mo=='usmev'){H(4,8,1,1,m);H(7,8,1,1,m);H(5,9,2,1,m)}
+ if(mo=='velky'){H(4,8,4,1,m);H(5,9,2,1,'#e57373');H(3,8,1,1,'#f4a6a6');H(8,8,1,1,'#f4a6a6')}
+ if(mo=='ooo'){H(5,8,2,2,m)}
+ if(mo=='jazyk'){H(4,8,4,1,m);H(5,9,2,1,'#ec407a')}
+ if(mo=='zuby'){H(4,8,4,1,'#fff');H(4,9,4,1,m);H(3,8,1,1,m);H(8,8,1,1,m)}
+ if(mo=='kocici'){H(4,8,1,1,m);H(5,9,1,1,m);H(6,8,1,1,m);H(7,9,1,1,m);H(8,8,1,1,m)}
+ /* čepice */
+ const hc=s.hatColor||'#2e7d32',hl=mix(hc,.5);
+ if(s.hat=='elfi'){H(2,2,8,2,hc);H(3,1,6,1,hc);H(6,0,3,1,hc);H(9,0,1,1,GOLD)}
+ if(s.hat=='santa'){H(3,1,6,1,hc);H(4,0,4,1,hc);H(8,0,1,1,'#fff');H(2,2,8,2,'#fff')}
+ if(s.hat=='kulich'){H(2,1,8,3,hc);H(2,3,8,1,hl);H(5,0,2,1,'#fff');H(3,2,1,1,hl);H(6,2,1,1,hl)}
+ if(s.hat=='parohy'){H(2,3,8,1,'#5d4037');H(2,0,1,3,'#a1887f');H(1,1,1,1,'#a1887f');H(9,0,1,3,'#a1887f');H(10,1,1,1,'#a1887f')}
+ if(s.hat=='korunka'){H(2,2,8,2,GOLD);H(2,1,1,1,GOLD);H(5,0,2,2,GOLD);H(9,1,1,1,GOLD);H(5,3,2,1,'#e53935')}
+ if(s.hat=='masle'){H(7,1,2,3,hc);H(10,1,2,3,hc);H(9,2,1,1,hl);H(9,1,1,0,hc)}
 }
 /* 30 hraček v mřížce 12×12 */
 function drawToy(c,ox,oy,u,k,col){
@@ -387,7 +418,7 @@ function setupDeer(){
  deer.forEach(r=>{team.remove(r.g)});
  deer=S.deerNames.map((n,i)=>{const g=makeDeer(i==0),[x,z]=S.deerPos[i];g.position.set(x,0,z);g.rotation.y=(i*2.3)%6.28;
   const r={n,g,home:[x,z],tgt:null,cool:0};
-  const fi=S.found.indexOf(n);if(fi>=0){g.position.set(SLOTS[fi][0],0,SLOTS[fi][1]);g.rotation.y=0;g.add(nameTag(n,2.15))}return r});
+  const fi=S.found.indexOf(n);if(fi>=0){g.position.set(SLOTS[fi][0],0,SLOTS[fi][1]);g.rotation.y=0;g.add(nameTag(n,2.75))}return r});
 }
 
 /* sníh */
@@ -413,13 +444,19 @@ function buildChar(){
  const limb=(w,h,d,mat,x,y)=>{const piv=new THREE.Group();piv.position.set(x,y,0);const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.y=-h/2;piv.add(m);g.add(piv);return piv};
  const am=cp(0,11,2,6),arm=[am,am,shirt,solid(s.skin),am,am];
  const armL=limb(2*P,6*P,2*P,arm,-5*P,11*P),armR=limb(2*P,6*P,2*P,arm,5*P,11*P);
- const lm=cp(3,17,3,5),leg=[lm,lm,solid('#2b3a67'),solid('#3b2414'),lm,lm];
+ const lm=cp(3,17,3,5),leg=[lm,lm,solid(s.pants||'#2b3a67'),solid('#3b2414'),lm,lm];
  const legL=limb(3*P,5*P,3*P,leg,-1.5*P,5*P),legR=limb(3*P,5*P,3*P,leg,1.5*P,5*P);
  const hm=solid(s.hair);
  if(long)box(hm,8*P,8*P,1*P,0,12.5*P,-4.5*P,g);
  if(s.hairStyle=='culiky'){[-1,1].forEach(k=>{box(hm,2*P,4*P,2*P,k*5*P,14*P,-1*P,g);box(solid('#ff5c8a'),2.1*P,.8*P,2.1*P,k*5*P,12.3*P,-1*P,g)})}
- if(s.hat=='elfi'){const gr=solid('#2e7d32');box(gr,8.4*P,2*P,8.4*P,0,19.6*P,0,g);box(gr,6*P,2*P,6*P,0,21.4*P,-.5*P,g);box(gr,3*P,2*P,3*P,0,23.2*P,-1.5*P,g);box(T.zlata,1.4*P,1.4*P,1.4*P,0,24.6*P,-2.4*P,g)}
- if(s.hat=='santa'){const rd=solid('#d32f2f');box(T.bila,8.6*P,1.6*P,8.6*P,0,19.4*P,0,g);box(rd,7*P,2.2*P,7*P,0,21.2*P,0,g);box(rd,4*P,2*P,4*P,0,23.2*P,-.8*P,g);box(T.bila,1.8*P,1.8*P,1.8*P,0,24.6*P,-2*P,g)}
+ if(s.hairStyle=='drdol')box(hm,4*P,3*P,4*P,0,20*P,-1*P,g);
+ const hc=solid(s.hatColor||'#2e7d32'),hl=solid(mix(s.hatColor||'#2e7d32',.5));
+ if(s.hat=='elfi'){box(hc,8.4*P,2*P,8.4*P,0,19.6*P,0,g);box(hc,6*P,2*P,6*P,0,21.4*P,-.5*P,g);box(hc,3*P,2*P,3*P,0,23.2*P,-1.5*P,g);box(T.zlata,1.4*P,1.4*P,1.4*P,0,24.6*P,-2.4*P,g)}
+ if(s.hat=='santa'){box(T.bila,8.6*P,1.6*P,8.6*P,0,19.4*P,0,g);box(hc,7*P,2.2*P,7*P,0,21.2*P,0,g);box(hc,4*P,2*P,4*P,0,23.2*P,-.8*P,g);box(T.bila,1.8*P,1.8*P,1.8*P,0,24.6*P,-2*P,g)}
+ if(s.hat=='kulich'){box(hc,8.5*P,3.2*P,8.5*P,0,19.8*P,0,g);box(hl,8.6*P,1*P,8.6*P,0,18.6*P,0,g);box(T.bila,2.4*P,2.4*P,2.4*P,0,22.4*P,0,g)}
+ if(s.hat=='parohy'){const an=solid('#a1887f');box(solid('#5d4037'),8.6*P,1*P,8.6*P,0,19*P,0,g);[-1,1].forEach(k=>{box(an,1*P,4*P,1*P,k*3*P,21.5*P,0,g);box(an,2*P,1*P,1*P,k*4.5*P,22.5*P,0,g);box(an,1*P,2*P,1*P,k*5*P,23.5*P,0,g)})}
+ if(s.hat=='korunka'){box(T.zlata,8.4*P,1.6*P,8.4*P,0,19.4*P,0,g);[[-3.7,-3.7],[3.7,-3.7],[-3.7,3.7],[3.7,3.7],[0,3.7],[0,-3.7]].forEach(([a,b])=>box(T.zlata,1.2*P,1.6*P,1.2*P,a*P,21*P,b*P,g));box(solid('#e53935'),1*P,1*P,.4*P,0,19.4*P,4.3*P,g)}
+ if(s.hat=='masle'){box(hc,2.4*P,2.4*P,1*P,2.2*P,19.6*P,0,g);box(hc,2.4*P,2.4*P,1*P,5.4*P,19.6*P,0,g);box(hl,1.2*P,1.4*P,1.2*P,3.8*P,19.6*P,0,g)}
  model.add(g);parts={g,armL,armR,legL,legR};buildName();
 }
 function buildName(){
@@ -433,13 +470,34 @@ function renderSled(){
 }
 
 /* ---------- kolo hry ---------- */
+/* dopisy: hádanky ke každé hračce (stejné pořadí jako TOYS) */
+const RIDDLES=['NĚCO, CO MÁ VLÁSKY A ŠATY A HRAJE SE S TÍM NA MAMINKU.','NĚCO MĚKKÉHO A CHLUPATÉHO, S ČÍM SE DOBŘE SPINKÁ.','NĚCO, CO JEZDÍ PO KOLEJÍCH.','NĚCO, CO MÁ ČTYŘI KOLA A TROUBÍ TÚ TÚ.','NĚCO KULATÉHO, DO ČEHO SE KOPE.',
+ 'NĚCO, NA ČEM SE JEZDÍ A ODRÁŽÍ SE NOHOU.','NĚCO, NA ČEM SE JEZDÍ A ŠLAPE SE DO PEDÁLŮ.','NĚCO, CO LÉTÁ VYSOKO NAD MRAKY.','NĚCO, CO PLUJE PO VODĚ.','NĚCO, CO PÍPÁ A CHODÍ JAKO STROJ.',
+ 'NĚCO VELKÉHO A MOC STARÉHO, CO DĚLÁ RÁÁÁ.','NĚCO, CO DĚLÁ IHAHÁ A MÁ HŘÍVU.','NĚCO S DLOUHÝMA UŠIMA, CO MÁ RÁDO MRKEV.','NĚCO, CO DĚLÁ MŇAU.','NĚCO, CO DĚLÁ HAF HAF.',
+ 'NĚCO JAKO KONÍKA, ALE S ROHEM NA HLAVĚ.','NĚCO, CO LETÍ AŽ DO VESMÍRU.','NĚCO, NA CO SE BRNKÁ A ZPÍVÁ SE K TOMU.','NĚCO, DO ČEHO SE BUBNUJE BUM BUM.','NĚCO, ČÍM SE KRESLÍ OBRÁZKY.',
+ 'NĚCO, CO MÁ STRÁNKY A DÁ SE TO ČÍST.','NĚCO, Z ČEHO SE STAVÍ VĚŽ.','NĚCO, CO SE NAFOUKNE A LETÍ NAHORU.','NĚCO, CO SE NA PODZIM POUŠTÍ VE VĚTRU.','NĚCO, CO LÉTÁ A MÁ VRTULI NAHOŘE.',
+ 'NĚCO, CO JEZDÍ PO POLI A MÁ VELKÁ KOLA.','NĚCO, NA ČEM SE JEZDÍ Z KOPCE PO SNĚHU.','NĚCO, NA ČEM SE JEZDÍ PO LEDU.','NĚCO, PŘES CO SE SKÁČE.','NĚCO ČERNOBÍLÉHO, CO ŽIJE NA LEDU A NEUMÍ LÉTAT.'];
+function makeLetter(name,g,toy,color){
+ const F=(f,m)=>g=='f'?f:m,X=COLORS[color][0]+END[TOYS[toy][2]]+' '+TOYS[toy][1],CH=F('CHTĚLA','CHTĚL'),lines=[];
+ const add=(t,w)=>lines.push([t,w?1:0]);
+ add(R(['MILÝ SANTO,','AHOJ SANTO,','DRAHÝ SANTO,','AHOJ, SANTO!','MILÝ SANTO A SOBI,','ZDRAVÍM TĚ, SANTO,']));
+ add(R([F('CELÝ ROK JSEM BYLA HODNÁ.','CELÝ ROK JSEM BYL HODNÝ.'),'UKLÍZÍM SI HRAČKY.','POMÁHÁM MAMINCE.','POMÁHÁM TATÍNKOVI.','UŽ UMÍM PÍSMENKA.','CHODÍM DO PRVNÍ TŘÍDY.',
+  F('UMÍM SI SAMA ZAVÁZAT TKANIČKY.','UMÍM SI SÁM ZAVÁZAT TKANIČKY.'),'MÁM DOMA KOČKU MICKU.','MÁM DOMA PEJSKA ALÍKA.',F('LETOS JSEM SE NAUČILA JEZDIT NA KOLE.','LETOS JSEM SE NAUČIL JEZDIT NA KOLE.'),
+  'UŽ SE NEBOJÍM TMY.',F('SNĚDLA JSEM VŠECHNU ZELENINU. SKORO.','SNĚDL JSEM VŠECHNU ZELENINU. SKORO.'),F('NAKRESLILA JSEM TI SOBA.','NAKRESLIL JSEM TI SOBA.'),'U NÁS UŽ NAPADL SNÍH.',F('PEKLA JSEM S BABIČKOU CUKROVÍ.','PEKL JSEM S BABIČKOU CUKROVÍ.')]));
+ if(Math.random()<.25){add(F('PŘÁLA','PŘÁL')+' BYCH SI '+RIDDLES[toy],1);add('MĚLO BY TO BÝT '+COLORS[color][0]+'É.',1)}
+ else{const w=R([F('PŘÁLA','PŘÁL')+' BYCH SI '+X+'.','MOC BYCH '+CH+' '+X+'.','PROSÍM, PŘINES MI '+X+'.','NEJVÍC SE TĚŠÍM NA '+X+'.','POD STROMEČEK BYCH '+CH+' '+X+'.','MŮŽU DOSTAT '+X+'?','PŘINESEŠ MI '+X+'?',
+   'PRO SESTŘIČKU BYCH '+CH+' '+X+'.','PRO BRÁŠKU BYCH '+CH+' '+X+'.','PRO MÉHO PEJSKA BYCH '+CH+' '+X+'.','PRO BABIČKU BYCH '+CH+' '+X+'.']);add(w,1);
+  if(w.startsWith('PRO MÉHO PEJSKA'))add('ON SI TO ZASLOUŽÍ. HAF!');
+  if(w.startsWith('PRO BABIČKU'))add('ALE JÁ SI S TÍM TAKY BUDU HRÁT.');
+  if(w.startsWith('PRO SESTŘIČKU')||w.startsWith('PRO BRÁŠKU'))add('JÁ UŽ MÁM VŠECHNO.')}
+ add(R(['DĚKUJU!','PAPA!',F('MÁM TĚ RÁDA.','MÁM TĚ RÁD.'),'TĚŠÍM SE NA TEBE!','VESELÉ VÁNOCE!','DĚKUJU MOC!']));
+ if(Math.random()<.3)add(R(['P.S. MŮJ PEJSEK TĚ POZDRAVUJE.','P.S. NECHÁM TI NA STOLE CUKROVÍ.','P.S. SOBŮM DÁM MRKEV.','P.S. POZDRAVUJ RUDOLFA.','P.S. SNĚHULÁK NA ZAHRADĚ TĚ ZDRAVÍ.']));
+ return{name,g,toy,color,lines};
+}
 function newRound(){
  S.round++;
  const kids=shuffle(KIDS).slice(0,N_LETTERS),toys=shuffle(TOYS.map((_,i)=>i));
- const OPEN=['MILÝ SANTO,','AHOJ SANTO,','DRAHÝ SANTO,'];
- S.letters=kids.map(([name,g],i)=>({name,g,toy:toys[i],color:Math.random()*COLORS.length|0,open:R(OPEN),
-  mid:R(g=='f'?['CELÝ ROK JSEM BYLA HODNÁ.','UKLÍZÍM SI HRAČKY.','POMÁHÁM MAMINCE.','UŽ UMÍM PÍSMENKA.']:['CELÝ ROK JSEM BYL HODNÝ.','UKLÍZÍM SI HRAČKY.','POMÁHÁM TATÍNKOVI.','UŽ UMÍM PÍSMENKA.']),
-  close:R(['DĚKUJU!','PAPA!',g=='f'?'MÁM TĚ RÁDA.':'MÁM TĚ RÁD.'])}));
+ S.letters=kids.map(([name,g],i)=>makeLetter(name,g,toys[i],Math.random()*COLORS.length|0));
  S.deerNames=S.round==1?['GABINKA','ANIČKA',R(DEERNAMES.slice(2))]:shuffle(DEERNAMES).slice(0,N_DEER);
  S.deerPos=S.deerNames.map(()=>{let x,z;for(let k=0;k<500;k++){x=Math.random()*60-30;z=Math.random()*60-30;if(excl(x,z)||x*x+z*z<150)continue;if(trees.some(([a,b])=>(a-x)**2+(b-z)**2<3))continue;break}return[+x.toFixed(2),+z.toFixed(2)]});
  S.li=0;S.gifts=[];S.found=[];S.carry=null;S.wrapped=false;
@@ -520,16 +578,18 @@ $('bMail').addEventListener('click',openLetter);
 
 /* šatník */
 const TABS=[['vlasy',()=>headIcon({...S,hat:'nic'})],['oblicej',()=>eyeIcon(S.eyes)],['pusa',mouthIcon],['obleceni',()=>shirtIcon(S.shirt)],['cepice',hatIcon],['jmeno',null]];
+const pantsIcon=col=>cv(12,12,x=>{const H=rr(x,0,0,1);H(2,0,8,4,col);H(2,4,3,6,col);H(7,4,3,6,col);H(2,10,3,2,'#3b2414');H(7,10,3,2,'#3b2414');H(2,1,8,1,'#0003')});
+const bodyIcon=s=>cv(12,12,x=>x.drawImage(charSrc(s),0,10,12,12,0,0,12,12));
 function pick(canvas,on,fn,dot){const b=document.createElement('button');b.className=dot?'dot':'pick';if(on)b.classList.add('on');if(dot)b.style.background=dot;else b.append(canvas);b.onclick=fn;return b}
 function renderSat(){
  const tabs=$('tabs');tabs.innerHTML='';
  TABS.forEach(([id,ic])=>{const b=document.createElement('button');if(S.tab==id)b.className='on';if(ic)b.append(ic());else b.textContent='AB';b.onclick=()=>{S.tab=id;renderSat()};tabs.append(b)});
  const o=$('opts');o.innerHTML='';const set=(k,v)=>()=>{S[k]=v;buildChar();renderSat();save()};const brk=()=>{const d=document.createElement('div');d.className='brk';o.append(d)};
  if(S.tab=='vlasy'){L.hairStyle.forEach(v=>o.append(pick(headIcon({...S,hat:'nic',hairStyle:v}),S.hairStyle==v,set('hairStyle',v))));brk();L.hair.forEach(v=>o.append(pick(null,S.hair==v,set('hair',v),v)))}
- if(S.tab=='oblicej'){L.eyes.forEach(v=>o.append(pick(eyeIcon(v),S.eyes==v,set('eyes',v))));brk();L.skin.forEach(v=>o.append(pick(faceIcon({...S,skin:v}),S.skin==v,set('skin',v))))}
+ if(S.tab=='oblicej'){L.eyeType.forEach(v=>o.append(pick(faceIcon({...S,eyeType:v}),S.eyeType==v,set('eyeType',v))));brk();L.eyes.forEach(v=>o.append(pick(eyeIcon(v),S.eyes==v,set('eyes',v))));brk();L.skin.forEach(v=>o.append(pick(faceIcon({...S,skin:v}),S.skin==v,set('skin',v))))}
  if(S.tab=='pusa')L.mouth.forEach(v=>o.append(pick(faceIcon({...S,mouth:v}),S.mouth==v,set('mouth',v))));
- if(S.tab=='obleceni')L.shirt.forEach(v=>o.append(pick(shirtIcon(v),S.shirt==v,set('shirt',v))));
- if(S.tab=='cepice')L.hat.forEach(v=>o.append(pick(headIcon({...S,hat:v}),S.hat==v,set('hat',v))));
+ if(S.tab=='obleceni'){L.cloth.forEach(v=>o.append(pick(bodyIcon({...S,cloth:v}),S.cloth==v,set('cloth',v))));brk();L.shirt.forEach(v=>o.append(pick(null,S.shirt==v,set('shirt',v),v)));brk();L.pants.forEach(v=>o.append(pick(pantsIcon(v),S.pants==v,set('pants',v))))}
+ if(S.tab=='cepice'){L.hat.forEach(v=>o.append(pick(headIcon({...S,hat:v}),S.hat==v,set('hat',v))));brk();L.hatColor.forEach(v=>o.append(pick(null,S.hatColor==v,set('hatColor',v),v)))}
  if(S.tab=='jmeno'){const i=document.createElement('input');i.id='nameIn';i.type='text';i.maxLength=14;i.placeholder='JAK SE JMENUJEŠ?';i.value=S.name;i.oninput=()=>{S.name=i.value.toUpperCase();buildName();save()};o.append(i)}
 }
 function viewOffset(){const w=innerWidth,h=innerHeight;if(mode!='satnik')return camera.clearViewOffset();if(w>=820)camera.setViewOffset(w,h,190,0,w,h);else camera.setViewOffset(w,h,0,h*.22,w,h)}
@@ -544,7 +604,8 @@ function openLetter(){
  $('lDood').replaceChildren(starIcon(),heartIcon());
  const t=$('lText');t.textContent='';
  const line=(s,cls)=>{const d=document.createElement('span');d.textContent=s+'\n';if(cls)d.className=cls;t.append(d)};
- line(l.open);line(l.mid);line(l.g=='f'?'PŘÁLA BYCH SI':'PŘÁL BYCH SI');line(wishText(l)+'.','wish');line(l.close);line(l.name,'sig');
+ const ps=l.lines.filter(x=>x[0].startsWith('P.S.')),body=l.lines.filter(x=>!x[0].startsWith('P.S.'));
+ body.forEach(([tx,w])=>line(tx,w?'wish':''));line(l.name,'sig');ps.forEach(([tx])=>line(tx));
  const hnt=$('lHint');hnt.style.display='none';hnt.replaceChildren(toyIcon(TOYS[l.toy][0],COLORS[l.color][1]));
  show('letter');hud();
 }
@@ -555,7 +616,7 @@ $('lGo').onclick=()=>{hide('letter');if(!S.carry)toast('DOJDI K VÝROBNÍMU STOL
 /* výroba */
 function renderToy(){
  const l=S.letters[S.li],p=S.pick,col=COLORS[p.color][1];
- $('toyWish').replaceChildren(mailIcon(),document.createTextNode((l.g=='f'?'PŘÁLA BYCH SI ':'PŘÁL BYCH SI ')+wishText(l)+'. '+l.name));
+ $('toyWish').replaceChildren(mailIcon(),document.createTextNode(l.lines.filter(x=>x[1]).map(x=>x[0]).join(' ')+' '+l.name));
  const c=$('cvToy').getContext('2d');c.clearRect(0,0,14,14);if(S.wrapped)drawGift(c,1,0,1,S.wrap||'#d32f2f');else drawToy(c,1,1,1,TOYS[p.toy][0],col);
  const ct=$('tColor');ct.innerHTML='';COLORS.forEach(([,h],i)=>ct.append(pick(null,p.color==i,()=>{p.color=i;S.wrapped=false;renderToy();save()},h)));
  const tt=$('tToys');tt.innerHTML='';TOYS.forEach(([k],i)=>tt.append(pick(toyIcon(k,col),p.toy==i,()=>{p.toy=i;S.wrapped=false;renderToy();save()})));
@@ -586,9 +647,15 @@ function openDeer(r){
   else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}};ti.append(b)});
  show('deerG');
 }
+let riding=null;
 function deerDone(){
- const r=dg.r;hide('deerG');S.found.push(r.n);r.tgt=SLOTS[S.found.length-1];r.g.add(nameTag(r.n,2.15));hud();save();
- toast(S.found.length>=N_DEER?(S.gifts.length>=N_LETTERS?'VŠICHNI SOBI JSOU U SANÍ!':'VŠICHNI SOBI JSOU U SANÍ. DODĚLEJ DÁRKY.'):'HURÁ! '+r.n+' UŽ BĚŽÍ K SANÍM.');dg=null;checkEnd();
+ const r=dg.r;hide('deerG');S.found.push(r.n);r.tgt=SLOTS[S.found.length-1];r.g.add(nameTag(r.n,2.75));riding=r;hud();save();
+ toast('HYJÉ! '+r.n+' TĚ VEZE K SANÍM.');dg=null;
+}
+function dismount(){
+ const r=riding;riding=null;const [sx,sz]=[r.g.position.x,r.g.position.z];
+ for(const [a,b] of [[0,1.3],[0,-1.3],[1.4,0],[1.4,1.3],[1.4,-1.3],[2.5,0]])if(!blocked(sx+a,sz+b)){pos.set(sx+a,0,sz+b);break}
+ toast(S.found.length>=N_DEER?(S.gifts.length>=N_LETTERS?'VŠICHNI SOBI JSOU U SANÍ!':'VŠICHNI SOBI JSOU U SANÍ. DODĚLEJ DÁRKY.'):'JSI U SANÍ! NAJDI DALŠÍHO SOBA.');save();checkEnd();
 }
 $('xDeer').onclick=()=>{if(dg)dg.r.cool=performance.now()+4000;hide('deerG');dg=null};
 
@@ -612,7 +679,7 @@ const camT=new THREE.Vector3(),camD=new THREE.Vector3();let last=performance.now
 function frame(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;
  let jx=0,jy=0;
- if(mode=='play'&&!modal&&!flying){
+ if(mode=='play'&&!modal&&!flying&&!riding){
   if(joy){jx=joy.dx;jy=joy.dy}
   jx+=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);jy+=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
  }
@@ -623,15 +690,17 @@ function frame(now){
   if(!blocked(pos.x+mx*sp,pos.z))pos.x+=mx*sp;if(!blocked(pos.x,pos.z+mz*sp))pos.z+=mz*sp;
   const target=Math.atan2(mx,mz);let d=target-face;d=Math.atan2(Math.sin(d),Math.cos(d));face+=d*Math.min(1,dt*12);walkT+=dt*9*len;
  }else walkT*=.8;
- root.position.copy(pos);
- if(parts){const sw=Math.sin(walkT)*.7*(len>.1?1:0);parts.legL.rotation.x=sw;parts.legR.rotation.x=-sw;
+ if(riding){const g=riding.g;pos.set(g.position.x,0,g.position.z);if(riding.tgt){const dx=riding.tgt[0]-g.position.x,dz=riding.tgt[1]-g.position.z;if(Math.hypot(dx,dz)>.05)face=Math.atan2(dx,dz)}}
+ root.position.copy(pos);if(riding)root.position.y=riding.g.position.y+.62;
+ if(parts&&riding){parts.legL.rotation.x=parts.legR.rotation.x=-1.4;parts.legL.rotation.z=-.3;parts.legR.rotation.z=.3;parts.armL.rotation.x=parts.armR.rotation.x=-.6}
+ else if(parts){parts.legL.rotation.z=parts.legR.rotation.z=0;const sw=Math.sin(walkT)*.7*(len>.1?1:0);parts.legL.rotation.x=sw;parts.legR.rotation.x=-sw;
   if(S.carry){parts.armL.rotation.x=parts.armR.rotation.x=-1.25}else{parts.armL.rotation.x=-sw;parts.armR.rotation.x=sw}}
  if(mode=='satnik'){model.rotation.y=satYaw;camera.position.set(pos.x,1.3,pos.z+4.4);camera.lookAt(pos.x,1.05,pos.z)}
  else{
   model.rotation.y=face;
-  camT.set(pos.x,1.4,pos.z);const d=4.6;camD.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
+  camT.set(pos.x,1.4+root.position.y,pos.z);const d=4.6;camD.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
   ray.set(camT,camD);ray.far=d;const hit=ray.intersectObjects([...walls,...Object.values(placed).map(o=>o.g),big],true)[0];
-  const dd=hit?Math.max(.7,hit.distance-.25):d;camera.position.copy(camT).addScaledVector(camD,dd);if(camera.position.y<.3)camera.position.y=.3;camera.lookAt(camT);
+  const dd=hit&&!riding?Math.max(.7,hit.distance-.25):d;camera.position.copy(camT).addScaledVector(camD,dd);if(camera.position.y<.3)camera.position.y=.3;camera.lookAt(camT);
   const nt=near(table.position,2.3)&&!S.carry&&!modal&&S.li<N_LETTERS;$('ctx').classList.toggle('hide',!nt);
   if(S.carry&&!flying&&near(sled.position,2.8)){
    S.gifts.push(S.carry);S.carry=null;S.li++;setCarry();renderSled();hud();save();
@@ -639,10 +708,10 @@ function frame(now){
    else toast(S.found.length<N_DEER?'SANĚ JSOU PLNÉ! TEĎ NAJDI SOBY V LESE.':'SANĚ JSOU PLNÉ!',4000);
    checkEnd();
   }
-  if(!modal&&!flying)deer.forEach(r=>{if(!S.found.includes(r.n)&&now>r.cool&&near(r.g.position,1.8))openDeer(r)});
+  if(!modal&&!flying&&!riding)deer.forEach(r=>{if(!S.found.includes(r.n)&&now>r.cool&&near(r.g.position,1.8))openDeer(r)});
  }
  deer.forEach(r=>{if(r.tgt){const g=r.g,dx=r.tgt[0]-g.position.x,dz=r.tgt[1]-g.position.z,dd=Math.hypot(dx,dz);
-   if(dd>.05){const s=Math.min(dd,dt*6);g.position.x+=dx/dd*s;g.position.z+=dz/dd*s;g.rotation.y=Math.atan2(-dz,dx);g.position.y=Math.abs(Math.sin(now/90))*.15}else{g.position.y=0;g.rotation.y=0;r.tgt=null}}
+   if(dd>.05){const s=Math.min(dd,dt*(riding==r?7:6));g.position.x+=dx/dd*s;g.position.z+=dz/dd*s;g.rotation.y=Math.atan2(-dz,dx);g.position.y=Math.abs(Math.sin(now/90))*.15}else{g.position.y=0;g.rotation.y=0;r.tgt=null;if(riding==r)dismount()}}
   else if(!calm&&!S.found.includes(r.n))r.g.position.y=Math.max(0,Math.sin(now/400+r.home[0]))*.05});
  if(flying){flyT+=dt;if(flyT>1.2){const f=flyT-1.2;team.position.set(f*f*3,f*f*1.6,0)}if(flyT>4.2&&modal!='end'){flying=2;showEnd()}}
  fireLight.intensity=1+Math.sin(now/90)*.15;
@@ -658,6 +727,7 @@ function start(data){
  pos.set(S.pos[0],0,S.pos[1]);yaw=S.yaw||0;S.wrapped=false;
  S.placed.forEach(([t,x,y,z])=>addPlaced(t,x,y,z));
  buildChar();resize();
+ if(S.letters.length&&!S.letters[0].lines){S.letters=[]}
  if(!S.letters.length||S.li>=N_LETTERS&&S.found.length>=N_DEER){S.round=Math.max(0,S.round-(S.letters.length?0:0));newRound()}else{setupDeer();setCarry();renderSled()}
  $('loading').remove();
  if(S.started){$('hud').classList.remove('hide');hud()}else openSat();
